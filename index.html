@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wholesometarian™ Build With Me — B2B Vibe Code Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:#2e7d32;--green-mid:#43a047;--green-light:#e8f5e9;
+    --yellow:#ffd600;--cream:#fffdf5;
+    --blue:#0277bd;--blue-light:#e1f5fe;
+    --orange:#e65100;--orange-light:#fff3e0;
+    --purple:#4527a0;--purple-light:#ede7f6;
+    --text:#1a1a1a;--muted:#555;--border:#e0e0e0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 50%,#388e3c 100%);color:white;padding:55px 30px 60px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 50%,rgba(255,255,255,.06) 0%,transparent 55%),radial-gradient(circle at 85% 20%,rgba(255,214,0,.08) 0%,transparent 50%);}
+  .hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:44px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%);}
+  .hero-badge{display:inline-block;background:var(--yellow);color:#3e2000;font-family:'Fredoka One',cursive;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:50px;margin-bottom:20px;}
+  .hero h1{font-family:'Fredoka One',cursive;font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.1;margin-bottom:14px;}
+  .hero h1 span{color:var(--yellow);}
+  .hero-sub{font-size:1.05rem;opacity:.92;max-width:650px;margin:0 auto 10px;line-height:1.75;font-weight:600;}
+  .hero-tagline{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--yellow);margin-top:14px;}
+
+  /* SABRINA STRIP */
+  .sabrina-strip{background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);color:white;text-align:center;padding:16px 24px;font-size:.9rem;font-weight:600;line-height:1.75;}
+  .sabrina-strip a{color:var(--yellow);font-weight:800;text-decoration:none;border-bottom:1px solid var(--yellow);}
+  .live-dot{display:inline-block;width:8px;height:8px;background:#e53935;border-radius:50%;margin-right:5px;animation:blink 1.4s infinite;vertical-align:middle;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* INTRO */
+  .intro{background:white;border-bottom:3px solid var(--green-light);padding:50px 30px;text-align:center;}
+  .intro h2{font-family:'Fredoka One',cursive;font-size:1.9rem;color:var(--green);margin-bottom:12px;}
+  .intro p{max-width:720px;margin:0 auto 20px;font-size:1rem;line-height:1.8;color:var(--muted);}
+  .chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .chip{background:var(--green-light);color:var(--green);font-weight:800;font-size:.78rem;padding:6px 16px;border-radius:50px;text-transform:uppercase;letter-spacing:.5px;}
+
+  /* HOW */
+  .how{background:linear-gradient(135deg,#1b5e20,#2e7d32);padding:50px 30px;text-align:center;color:white;}
+  .how h2{font-family:'Fredoka One',cursive;font-size:1.9rem;margin-bottom:10px;}
+  .how>p{font-size:.96rem;opacity:.88;max-width:580px;margin:0 auto 32px;line-height:1.75;}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;max-width:900px;margin:0 auto;}
+  .step{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);border-radius:16px;padding:20px 14px;}
+  .step-n{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--yellow);display:block;margin-bottom:6px;}
+  .step p{font-size:.84rem;line-height:1.6;opacity:.9;}
+
+  /* TOOL WRAPPER */
+  .tool{max-width:1000px;margin:0 auto;padding:60px 24px 80px;}
+  .tool>h2{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--green);text-align:center;margin-bottom:6px;}
+  .tool>p{text-align:center;color:var(--muted);font-size:.97rem;margin-bottom:40px;line-height:1.7;}
+
+  /* SUBMISSION SECTION */
+  .submission-section{background:linear-gradient(135deg,#1b5e20,#2e7d32);padding:60px 24px;color:white;}
+  .submission-inner{max-width:1000px;margin:0 auto;text-align:center;}
+  .submission-badge{display:inline-block;background:var(--yellow);color:#3e2000;font-family:'Fredoka One',cursive;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:50px;margin-bottom:16px;}
+  .submission-inner h2{font-family:'Fredoka One',cursive;font-size:2rem;margin-bottom:30px;}
+  .sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;text-align:left;}
+  @media(max-width:760px){.sub-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.sub-grid{grid-template-columns:1fr;}}
+  .sub-card{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);border-radius:16px;padding:20px;}
+  .sub-icon{font-size:1.6rem;display:block;margin-bottom:8px;}
+  .sub-card h4{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:6px;color:var(--yellow);}
+  .sub-card p{font-size:.82rem;line-height:1.7;opacity:.9;}
+  .sub-founder{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:26px 28px;text-align:left;}
+  .sub-founder-text h4{font-family:'Fredoka One',cursive;font-size:1.15rem;color:var(--yellow);margin-bottom:10px;}
+  .sub-founder-text p{font-size:.88rem;line-height:1.8;opacity:.92;margin-bottom:14px;}
+  .sub-links{display:flex;gap:14px;flex-wrap:wrap;}
+  .sub-links a{color:var(--yellow);font-weight:800;font-size:.85rem;text-decoration:none;border-bottom:1px solid rgba(255,214,0,.4);}
+
+
+  .partners-section{background:white;padding:60px 24px;border-bottom:3px solid var(--green-light);}
+  .partners-inner{max-width:1060px;margin:0 auto;text-align:center;}
+  .partners-badge{display:inline-block;background:linear-gradient(135deg,#1b5e20,#2e7d32);color:white;font-family:'Fredoka One',cursive;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:50px;margin-bottom:16px;}
+  .partners-inner h2{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--green);margin-bottom:10px;}
+  .partners-sub{color:var(--muted);font-size:.97rem;line-height:1.75;max-width:680px;margin:0 auto 36px;}
+  .partner-pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:32px;text-align:left;}
+  @media(max-width:680px){.partner-pillars{grid-template-columns:1fr;}}
+  .pp-card{border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);}
+  .pp-head{padding:18px 20px 14px;color:white;display:flex;gap:12px;align-items:center;}
+  .pp-emoji{font-size:2rem;flex-shrink:0;}
+  .pp-name{font-family:'Fredoka One',cursive;font-size:1.05rem;display:block;}
+  .pp-say{font-size:.75rem;font-weight:800;opacity:.85;display:block;margin-top:2px;font-family:'Patrick Hand',cursive;}
+  .pp-blue  .pp-head{background:linear-gradient(135deg,#01579b,#0288d1);}
+  .pp-orange .pp-head{background:linear-gradient(135deg,#bf360c,#e64a19);}
+  .pp-green  .pp-head{background:linear-gradient(135deg,#1b5e20,#2e7d32);}
+  .pp-purple .pp-head{background:linear-gradient(135deg,#311b92,#4527a0);}
+  .pp-list{background:white;padding:16px 20px 8px 36px;margin:0;list-style:none;}
+  .pp-list li{font-size:.85rem;color:#444;padding:4px 0;line-height:1.5;}
+  .pp-example{padding:10px 20px 16px;font-size:.8rem;font-style:italic;color:var(--muted);background:white;border-top:1px solid #f0f0f0;}
+  .pp-blue   .pp-example{border-top-color:#e1f5fe;}
+  .pp-orange .pp-example{border-top-color:#fff3e0;}
+  .pp-green  .pp-example{border-top-color:#e8f5e9;}
+  .pp-purple .pp-example{border-top-color:#ede7f6;}
+  .partners-cta{background:var(--green-light);border:2px solid var(--green-mid);border-radius:18px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:left;}
+  .partners-cta p{font-size:.92rem;color:var(--green);line-height:1.65;flex:1;}
+  .partners-apply-btn{display:inline-block;background:linear-gradient(135deg,#2e7d32,#43a047);color:white;font-family:'Fredoka One',cursive;font-size:.95rem;padding:11px 22px;border-radius:50px;text-decoration:none;white-space:nowrap;transition:transform .2s;}
+  .partners-apply-btn:hover{transform:scale(1.04);}
+
+
+  .simple-section{margin-bottom:50px;}
+  .simple-header{text-align:center;margin-bottom:28px;}
+  .simple-badge{display:inline-block;background:var(--yellow);color:#3e2000;font-family:'Fredoka One',cursive;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:5px 16px;border-radius:50px;margin-bottom:12px;}
+  .simple-header h3{font-family:'Fredoka One',cursive;font-size:1.7rem;color:var(--green);margin-bottom:8px;}
+  .simple-header p{color:var(--muted);font-size:.94rem;line-height:1.7;max-width:600px;margin:0 auto;}
+  .simple-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+  @media(max-width:680px){.simple-grid{grid-template-columns:1fr;}}
+  .simple-card{border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);}
+  .sc-head{padding:20px 20px 16px;color:white;display:flex;gap:12px;align-items:flex-start;}
+  .sc-emoji{font-size:2.2rem;flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2));}
+  .sc-name{font-family:'Fredoka One',cursive;font-size:1.05rem;display:block;line-height:1.2;}
+  .sc-pillar{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:.8;display:block;margin:3px 0 6px;}
+  .sc-saying{display:inline-block;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.35);font-family:'Fredoka One',cursive;font-size:.82rem;padding:3px 10px;border-radius:50px;}
+  .sc-blue  .sc-head{background:linear-gradient(135deg,#01579b,#0288d1);}
+  .sc-orange .sc-head{background:linear-gradient(135deg,#bf360c,#e64a19);}
+  .sc-green  .sc-head{background:linear-gradient(135deg,#1b5e20,#2e7d32);}
+  .sc-purple .sc-head{background:linear-gradient(135deg,#311b92,#4527a0);}
+  .sc-body{background:white;padding:16px 18px 20px;}
+  .sc-prompt-wrap{border-radius:12px;overflow:hidden;border:2px solid var(--border);}
+  .sc-blue   .sc-prompt-wrap{border-color:#90caf9;}
+  .sc-orange .sc-prompt-wrap{border-color:#ffcc80;}
+  .sc-green  .sc-prompt-wrap{border-color:#a5d6a7;}
+  .sc-purple .sc-prompt-wrap{border-color:#ce93d8;}
+  .sc-prompt-top{padding:9px 14px;display:flex;align-items:center;justify-content:space-between;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;}
+  .sc-blue   .sc-prompt-top{background:var(--blue-light);color:var(--blue);}
+  .sc-orange .sc-prompt-top{background:var(--orange-light);color:var(--orange);}
+  .sc-green  .sc-prompt-top{background:var(--green-light);color:var(--green);}
+  .sc-purple .sc-prompt-top{background:var(--purple-light);color:var(--purple);}
+  .sc-prompt-top button{background:var(--yellow);color:#3e2000;font-family:'Nunito',sans-serif;font-weight:900;font-size:.75rem;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;transition:transform .2s;}
+  .sc-prompt-top button:hover{transform:scale(1.06);}
+  .sc-prompt-text{font-family:'Patrick Hand',cursive;font-size:.82rem;line-height:1.75;color:#333;padding:14px 14px;background:#0d1f0d;color:#d4edda;white-space:pre-wrap;word-break:break-word;max-height:180px;overflow-y:auto;}
+  .simple-upgrade{background:var(--green-light);border:2px solid var(--green-mid);border-radius:16px;padding:18px 24px;display:flex;align-items:center;gap:14px;text-align:left;}
+  .simple-upgrade span{font-size:1.8rem;flex-shrink:0;}
+  .simple-upgrade p{font-size:.9rem;color:var(--green);line-height:1.6;}
+  .simple-upgrade strong{color:var(--green);}
+
+
+  .email-gate{background:white;border:2.5px solid var(--yellow);border-radius:24px;padding:36px 32px;margin-bottom:40px;text-align:center;box-shadow:0 8px 40px rgba(255,214,0,.15);}
+  .email-gate h3{font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--green);margin-bottom:8px;}
+  .email-gate p{color:var(--muted);font-size:.96rem;line-height:1.75;margin-bottom:20px;max-width:560px;margin-left:auto;margin-right:auto;}
+  .email-row{display:flex;gap:10px;max-width:520px;margin:0 auto;}
+  .email-row input{flex:1;padding:12px 16px;border:2px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s;}
+  .email-row input:focus{border-color:var(--green-mid);}
+  .email-row button{background:linear-gradient(135deg,#2e7d32,#43a047);color:white;font-family:'Fredoka One',cursive;font-size:1rem;border:none;border-radius:10px;padding:12px 22px;cursor:pointer;white-space:nowrap;transition:transform .2s;}
+  .email-row button:hover{transform:scale(1.04);}
+  .email-skip{margin-top:12px;font-size:.8rem;color:#aaa;cursor:pointer;text-decoration:underline;}
+  .email-skip:hover{color:var(--green);}
+  @media(max-width:500px){.email-row{flex-direction:column;}}
+
+  /* SETUP CARD */
+  .setup-card{background:white;border:2.5px solid var(--green-mid);border-radius:24px;overflow:hidden;margin-bottom:50px;box-shadow:0 8px 40px rgba(46,125,50,.1);display:none;}
+  .setup-card.visible{display:block;}
+  .setup-head{background:linear-gradient(135deg,#1b5e20,#2e7d32);color:white;padding:24px 30px;display:flex;align-items:center;gap:14px;}
+  .setup-head-icon{font-size:2.2rem;}
+  .setup-head h3{font-family:'Fredoka One',cursive;font-size:1.4rem;}
+  .setup-head p{font-size:.85rem;opacity:.85;margin-top:2px;}
+  .setup-body{padding:28px 30px;}
+
+  .pillar-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;}
+  @media(max-width:600px){.pillar-row{grid-template-columns:1fr 1fr;}}
+  .pb{border:2.5px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .2s;background:white;}
+  .pb:hover{border-color:var(--green-mid);}
+  .pb.sel-blue{border-color:var(--blue);background:var(--blue-light);}
+  .pb.sel-orange{border-color:var(--orange);background:var(--orange-light);}
+  .pb.sel-green{border-color:var(--green);background:var(--green-light);}
+  .pb.sel-purple{border-color:var(--purple);background:var(--purple-light);}
+  .pb .pe{font-size:1.8rem;display:block;margin-bottom:4px;}
+  .pb .pn{font-size:.72rem;font-weight:800;color:#444;display:block;}
+  .pb .pp{font-size:.65rem;color:#888;display:block;margin-top:2px;}
+
+  .fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  @media(max-width:580px){.fg{grid-template-columns:1fr;}}
+  .ff label{display:block;font-weight:900;font-size:.75rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--green);margin-bottom:6px;}
+  .ff input,.ff textarea{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:.92rem;color:var(--text);background:#fafafa;transition:border-color .2s;outline:none;}
+  .ff input:focus,.ff textarea:focus{border-color:var(--green-mid);background:white;}
+  .ff textarea{resize:vertical;min-height:68px;}
+  .ff.full{grid-column:1/-1;}
+
+  .gen-btn{width:100%;background:linear-gradient(135deg,#2e7d32,#43a047);color:white;font-family:'Fredoka One',cursive;font-size:1.3rem;border:none;border-radius:14px;padding:16px 24px;cursor:pointer;transition:transform .2s,box-shadow .2s;margin-top:14px;box-shadow:0 4px 20px rgba(46,125,50,.3);}
+  .gen-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(46,125,50,.4);}
+
+  /* OUTPUT */
+  .out{display:none;}
+  .out.show{display:block;}
+  .scroll-hint{text-align:center;padding:12px;color:var(--green);font-weight:800;font-size:.9rem;animation:bob 1.5s infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  .out-card{border-radius:22px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.1);margin-bottom:30px;}
+  .out-head{padding:26px 30px 22px;color:white;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .out-head-left{display:flex;gap:16px;align-items:flex-start;}
+  .out-emoji{font-size:3rem;filter:drop-shadow(0 3px 8px rgba(0,0,0,.2));}
+  .out-char{font-family:'Fredoka One',cursive;font-size:1.45rem;display:block;line-height:1.1;}
+  .out-sub{font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;opacity:.8;display:block;margin:4px 0 8px;}
+  .out-saying{display:inline-block;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.35);font-family:'Fredoka One',cursive;font-size:.95rem;padding:4px 14px;border-radius:50px;}
+  .out-biz{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.18);border-radius:50px;padding:5px 14px;font-size:.78rem;font-weight:800;margin-top:8px;}
+
+  .copy-btn{background:var(--yellow);color:#3e2000;font-family:'Nunito',sans-serif;font-weight:900;font-size:.88rem;border:none;border-radius:10px;padding:10px 22px;cursor:pointer;transition:transform .2s;white-space:nowrap;align-self:flex-start;}
+  .copy-btn:hover{transform:scale(1.05);}
+
+  .t-blue  .out-head{background:linear-gradient(135deg,#01579b,#0288d1,#29b6f6);}
+  .t-orange .out-head{background:linear-gradient(135deg,#bf360c,#e64a19,#ff7043);}
+  .t-green  .out-head{background:linear-gradient(135deg,#1b5e20,#2e7d32,#43a047);}
+  .t-purple .out-head{background:linear-gradient(135deg,#311b92,#4527a0,#7c4dff);}
+
+  .out-body{background:white;padding:28px 30px;}
+
+  .funnel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+  @media(max-width:600px){.funnel-row{grid-template-columns:1fr 1fr;}}
+  .fi{border-radius:12px;padding:14px;text-align:center;}
+  .t-blue  .fi{background:var(--blue-light);}
+  .t-orange .fi{background:var(--orange-light);}
+  .t-green  .fi{background:var(--green-light);}
+  .t-purple .fi{background:var(--purple-light);}
+  .fi-ico{font-size:1.4rem;display:block;margin-bottom:4px;}
+  .fi p{font-size:.78rem;font-weight:700;color:#444;line-height:1.4;}
+
+  .pw{border-radius:16px;overflow:hidden;border:2px solid;}
+  .t-blue  .pw{border-color:#29b6f6;}
+  .t-orange .pw{border-color:#ff7043;}
+  .t-green  .pw{border-color:#66bb6a;}
+  .t-purple .pw{border-color:#9575cd;}
+  .pt{padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .t-blue  .pt{background:var(--blue-light);}
+  .t-orange .pt{background:var(--orange-light);}
+  .t-green  .pt{background:#f1f8e9;}
+  .t-purple .pt{background:var(--purple-light);}
+  .pl{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;}
+  .t-blue  .pl{color:var(--blue);}
+  .t-orange .pl{color:var(--orange);}
+  .t-green  .pl{color:var(--green);}
+  .t-purple .pl{color:var(--purple);}
+  .pc{background:#0d1f0d;padding:24px;overflow-x:auto;}
+  .pc pre{font-family:'Patrick Hand',cursive;font-size:.88rem;line-height:1.85;color:#d4edda;white-space:pre-wrap;word-break:break-word;}
+
+  /* ── POST-GENERATE WHOLESOMETARIAN FUNNEL ── */
+  .wt-funnel{margin-top:40px;display:none;}
+  .wt-funnel.show{display:block;}
+
+  /* Partner invite */
+  .partner-box{background:linear-gradient(135deg,#1b5e20,#2e7d32);border-radius:24px;padding:36px 32px;color:white;text-align:center;margin-bottom:24px;position:relative;overflow:hidden;}
+  .partner-box::before{content:'🌿';position:absolute;font-size:8rem;opacity:.06;right:-20px;top:-20px;}
+  .partner-box h3{font-family:'Fredoka One',cursive;font-size:1.7rem;margin-bottom:10px;}
+  .partner-box p{font-size:.96rem;opacity:.9;max-width:580px;margin:0 auto 22px;line-height:1.75;}
+  .partner-btn{display:inline-block;background:var(--yellow);color:#3e2000;font-family:'Fredoka One',cursive;font-size:1.05rem;padding:12px 28px;border-radius:50px;text-decoration:none;transition:transform .2s;margin:6px;}
+  .partner-btn:hover{transform:scale(1.04);}
+  .partner-btn.outline{background:transparent;border:2px solid rgba(255,255,255,.5);color:white;}
+  .partner-btn.outline:hover{background:rgba(255,255,255,.1);}
+
+  /* Powered badge */
+  .powered-preview{background:white;border:2px solid var(--green-light);border-radius:20px;padding:26px 28px;margin-bottom:24px;text-align:center;}
+  .powered-preview h4{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--green);margin-bottom:6px;}
+  .powered-preview p{font-size:.85rem;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+  .badge-demo{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);border:2px solid var(--green-mid);border-radius:50px;padding:8px 20px;font-size:.85rem;font-weight:800;color:var(--green);text-decoration:none;}
+  .badge-demo:hover{background:var(--green-mid);color:white;}
+
+  /* FB community */
+  .community-box{background:white;border:2.5px solid var(--green-light);border-radius:20px;padding:26px 28px;margin-bottom:24px;}
+  .community-box h4{font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--green);margin-bottom:8px;text-align:center;}
+  .community-box p{font-size:.88rem;color:var(--muted);text-align:center;margin-bottom:18px;line-height:1.65;}
+  .fb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+  .fb-card{border-radius:14px;padding:16px;text-align:center;transition:transform .2s;}
+  .fb-card:hover{transform:translateY(-3px);}
+  .fb-card.fc-blue{background:var(--blue-light);}
+  .fb-card.fc-orange{background:var(--orange-light);}
+  .fb-card.fc-green{background:var(--green-light);}
+  .fb-card.fc-purple{background:var(--purple-light);}
+  .fb-card .fbe{font-size:1.6rem;display:block;margin-bottom:6px;}
+  .fb-card .fbn{font-size:.8rem;font-weight:800;display:block;margin-bottom:4px;}
+  .fb-card .fbs{font-size:.7rem;font-weight:700;font-family:'Patrick Hand',cursive;display:block;margin-bottom:8px;}
+  .fb-card a{display:inline-block;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;padding:5px 12px;border-radius:20px;text-decoration:none;color:white;}
+  .fc-blue a{background:var(--blue);}
+  .fc-orange a{background:var(--orange);}
+  .fc-green a{background:var(--green);}
+  .fc-purple a{background:var(--purple);}
+
+  /* FOOTER */
+  footer{background:#1b5e20;color:white;text-align:center;padding:34px 20px;font-size:.88rem;line-height:1.9;}
+  footer a{color:var(--yellow);font-weight:800;text-decoration:none;}
+  .ft{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--yellow);margin-bottom:10px;}
+
+  @media(max-width:600px){.out-head{flex-direction:column;}.setup-body,.out-body{padding:20px 18px;}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">🌿 Wholesometarian™ Build With Me · AI Hackathon March 2026</div>
+  <h1>Vibe Code Your Own<br><span>Customer Wellness App</span></h1>
+  <p class="hero-sub">Wholesometarian™ founder LeeAnn Lynn built this at the hackathon, learning from Sabrina Ramonov — now she's sharing it so YOUR business can build a real customer app in minutes. Fill in your details. We generate your prompt. You paste. Done.</p>
+  <div class="hero-tagline">💚 Hydrate · Exercise · Eat · Sleep · Repeat 💚</div>
+</header>
+
+<!-- SABRINA STRIP -->
+<div class="sabrina-strip">
+  <span class="live-dot"></span>
+  I learn to vibe code watching <strong>Sabrina Ramonov</strong> live every Friday night — her mission is to teach 1 million people for FREE how to vibe code!
+  Join me as I watch Sabrina live each Friday →
+  <a href="https://www.youtube.com/@sabrina_ramonov" target="_blank">youtube.com/@sabrina_ramonov</a>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <h2>🏢 A Real App. For Your Business. Built in Minutes.</h2>
+  <p>Pick your wellness pillar. Fill in your business details once. Get a fully personalised vibe code prompt — complete with your brand, products, subscription offer, email capture, discount code, social links, and full call to action funnel. Paste into <strong>Lovable</strong> or <strong>Base44</strong> and AI builds your customer app. No developer needed.</p>
+  <div class="chips">
+    <span class="chip">✍️ Fill In Once</span>
+    <span class="chip">⚡ Auto-Generated Prompt</span>
+    <span class="chip">📋 One-Click Copy</span>
+    <span class="chip">🤖 AI Builds Your App</span>
+    <span class="chip">📈 Full Sales Funnel Built In</span>
+    <span class="chip">🌿 Powered by Wholesometarian™</span>
+  </div>
+</section>
+
+<!-- WHO THIS IS FOR -->
+<section class="partners-section">
+  <div class="partners-inner">
+    <div class="partners-badge">🤝 Wholesometarian™ Partners</div>
+    <h2>Who Is This Built For?</h2>
+    <p class="partners-sub">This tool is designed for <strong>wellness businesses, healthy lifestyle brands, and wholesome product makers</strong> who want to connect more deeply with their customers — without needing a developer or a big budget.</p>
+
+    <div class="partner-pillars">
+
+      <div class="pp-card pp-blue">
+        <div class="pp-head">
+          <span class="pp-emoji">💧</span>
+          <div>
+            <span class="pp-name">Hydration Partners</span>
+            <span class="pp-say">"Hello H₂O"</span>
+          </div>
+        </div>
+        <ul class="pp-list">
+          <li>🧃 Juice bars & cold-press brands</li>
+          <li>💧 Functional water & electrolyte brands</li>
+          <li>🌿 Herbal tea & wellness drink companies</li>
+          <li>🥤 Smoothie & nutrition shake retailers</li>
+          <li>🏪 Health food stores with a drinks range</li>
+        </ul>
+        <div class="pp-example">Example: <strong>Forest City Microgreens</strong> — fresh greens that hydrate from the inside out</div>
+      </div>
+
+      <div class="pp-card pp-orange">
+        <div class="pp-head">
+          <span class="pp-emoji">🐜</span>
+          <div>
+            <span class="pp-name">Movement Partners</span>
+            <span class="pp-say">"Let's Go!"</span>
+          </div>
+        </div>
+        <ul class="pp-list">
+          <li>🏋️ Gyms & fitness studios</li>
+          <li>🧘 Yoga, Pilates & barre studios</li>
+          <li>🥊 Martial arts & boxing gyms</li>
+          <li>🏃 Running clubs & personal trainers</li>
+          <li>🏊 Swim schools & aquatic centres</li>
+          <li>🛍️ Activewear & fitness equipment retailers</li>
+        </ul>
+        <div class="pp-example">Perfect for: any studio wanting to turn curious visitors into booked members</div>
+      </div>
+
+      <div class="pp-card pp-green">
+        <div class="pp-head">
+          <span class="pp-emoji">🥜</span>
+          <div>
+            <span class="pp-name">Nutrition Partners</span>
+            <span class="pp-say">"Know What's Best"</span>
+          </div>
+        </div>
+        <ul class="pp-list">
+          <li>🥗 Healthy meal prep & delivery services</li>
+          <li>🌱 Organic & whole food producers</li>
+          <li>🧑‍🌾 Local farmers & market vendors</li>
+          <li>🫙 Fermented food & gut health brands</li>
+          <li>🍫 Wholesome snack & supplement brands</li>
+          <li>👩‍⚕️ Nutritionists & dietitian practices</li>
+          <li>🥬 Microgreens, sprouts & fresh food suppliers</li>
+        </ul>
+        <div class="pp-example">Example: <strong>Forest City Microgreens</strong> — local, fresh, and recipe-ready</div>
+      </div>
+
+      <div class="pp-card pp-purple">
+        <div class="pp-head">
+          <span class="pp-emoji">🦥</span>
+          <div>
+            <span class="pp-name">Rest & New Parent Partners</span>
+            <span class="pp-say">"I Wanna Rest"</span>
+          </div>
+        </div>
+        <ul class="pp-list">
+          <li>👶 Postpartum doulas & sleep coaches</li>
+          <li>🔊 Baby sound machine & white noise brands</li>
+          <li>📦 New parent wellness subscription boxes</li>
+          <li>🤱 Lactation & nursing wellness consultants</li>
+          <li>🌙 Sleep coaching services for families</li>
+          <li>💆 Postpartum recovery & self-care brands</li>
+        </ul>
+        <div class="pp-example">Perfect for: any brand supporting exhausted new parents — they are searching at 3am and need YOU</div>
+      </div>
+
+    </div>
+
+    <div class="partners-cta">
+      <p>🌿 <strong>Are you a Wholesometarian™ Partner?</strong> Apply to be featured on wholesometarian.com and get your own fully built customer app — free.</p>
+      <a href="https://wholesometarian.com" target="_blank" class="partners-apply-btn">Apply to Become a Partner →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <h2>🚀 How It Works</h2>
+  <p>From zero to a working customer app — four simple steps.</p>
+  <div class="steps">
+    <div class="step"><span class="step-n">1</span><p>Drop your email to get started and receive your prompt guide</p></div>
+    <div class="step"><span class="step-n">2</span><p>Choose your pillar and fill in your business details</p></div>
+    <div class="step"><span class="step-n">3</span><p>Hit Generate — your personalised prompt is ready instantly</p></div>
+    <div class="step"><span class="step-n">4</span><p>Paste into Lovable or Base44 and share your new customer app!</p></div>
+  </div>
+</section>
+
+<!-- TOOL -->
+<div class="tool">
+  <h2>🌟 Build Your Prompt</h2>
+  <p>Start below — your fully personalised vibe code prompt is generated in seconds.</p>
+
+  <!-- ── SIMPLE PROMPTS SECTION ── -->
+  <div class="simple-section">
+    <div class="simple-header">
+      <span class="simple-badge">✨ Just Want to Try It?</span>
+      <h3>This Is How I Built It — Now Build Yours!</h3>
+      <p>Each prompt below shows exactly how LeeAnn built her Wholesometarian™ wellness apps using vibe coding — with clear <strong>[SWAP]</strong> instructions so you can plug in YOUR brand, YOUR character, and YOUR products. Wholesometarian™ is the example. Your brand is the destination. 🌿</p>
+    </div>
+    <div class="simple-grid">
+
+      <!-- HYDRATION -->
+      <div class="simple-card sc-blue">
+        <div class="sc-head">
+          <span class="sc-emoji">💧</span>
+          <div>
+            <span class="sc-name">Hydration Hippo™</span>
+            <span class="sc-pillar">Hydration · Drinks & Wellness Brands</span>
+            <span class="sc-saying">"Hello H₂O"</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prompt-wrap">
+            <div class="sc-prompt-top">
+              <span>📋 Simple Copy-Paste Prompt</span>
+              <button onclick="copySimple(this)">Copy</button>
+            </div>
+            <div class="sc-prompt-text">👋 Hi! I'm LeeAnn Lynn, founder of Wholesometarian™ — and I learned to build this using vibe coding, learning from Sabrina Ramonov (youtube.com/@sabrina_ramonov). Here's the prompt I used. Swap in YOUR brand details where marked!
+
+─────────────────────────────
+🌿 HOW I BUILT MY WHOLESOMETARIAN™ HYDRATION APP
+— now it's your turn to build one for YOUR brand!
+─────────────────────────────
+
+Build a hydration wellness web app. Here's how I built mine using Wholesometarian™ as the example — replace the [SWAP] sections with YOUR brand:
+
+STEP 1 — BRAND REFERENCE:
+I used wholesometarian.com for colours, fonts, and tone.
+→ [SWAP: replace with YOUR website URL for your brand reference]
+
+STEP 2 — THE CHARACTER:
+I used Hydration Hippo™ who says "Hello H₂O" as my guide.
+→ [SWAP: replace with YOUR brand mascot, character, or spokesperson]
+
+STEP 3 — WHAT THE APP DOES:
+User uploads a photo of their fridge drinks + describes how they feel. The app analyses their drinks and suggests 3 wholesome hydrating swaps featuring the brand's products, explains why each helps, and shares a fun hydration tip.
+→ [SWAP: replace "brand's products" with YOUR product names]
+
+STEP 4 — SALES FUNNEL TO INCLUDE:
+✅ Product showcase with photos + benefits
+✅ Subscription offer highlight
+✅ Email signup with discount code delivered instantly
+✅ Shop Now CTA button linking to the brand's store
+✅ Social media links in header and footer
+→ [SWAP: fill in YOUR offers, links, and discount codes]
+
+STEP 5 — TONE:
+Warm, encouraging, educational — never shaming.
+→ [SWAP: describe YOUR brand's tone here]
+
+FOOTER (keep this in — it's how I give credit!):
+"🌿 Built using the Wholesometarian™ vibe coding method · wholesometarian.com
+Hydrate · Exercise · Eat · Sleep · Repeat
+I learned this by watching Sabrina Ramonov live each Friday — her mission is to teach 1 million people for FREE: youtube.com/@sabrina_ramonov
+— LeeAnn Lynn, Founder of Wholesometarian™"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOVEMENT -->
+      <div class="simple-card sc-orange">
+        <div class="sc-head">
+          <span class="sc-emoji">🐜</span>
+          <div>
+            <span class="sc-name">Active Ant™</span>
+            <span class="sc-pillar">Movement · Gyms & Fitness Studios</span>
+            <span class="sc-saying">"Let's Go!"</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prompt-wrap">
+            <div class="sc-prompt-top">
+              <span>📋 Simple Copy-Paste Prompt</span>
+              <button onclick="copySimple(this)">Copy</button>
+            </div>
+            <div class="sc-prompt-text">👋 Hi! I'm LeeAnn Lynn, founder of Wholesometarian™ — and I learned to build this using vibe coding, learning from Sabrina Ramonov (youtube.com/@sabrina_ramonov). Here's the prompt I used. Swap in YOUR brand details where marked!
+
+─────────────────────────────
+🌿 HOW I BUILT MY WHOLESOMETARIAN™ MOVEMENT APP
+— now it's your turn to build one for YOUR brand!
+─────────────────────────────
+
+Build a movement wellness web app. Here's how I built mine using Wholesometarian™ as the example — replace the [SWAP] sections with YOUR brand:
+
+STEP 1 — BRAND REFERENCE:
+I used wholesometarian.com for colours, fonts, and tone.
+→ [SWAP: replace with YOUR website URL for your brand reference]
+
+STEP 2 — THE CHARACTER:
+I used Active Ant™ who says "Let's Go!" as my energetic guide.
+→ [SWAP: replace with YOUR brand mascot, character, or spokesperson]
+
+STEP 3 — WHAT THE APP DOES:
+User uploads a photo of their home space + shares energy level (1–10) and available time. The app builds a personalised no-equipment home routine, then bridges naturally to the brand's classes or services.
+→ [SWAP: replace with YOUR class names or services]
+
+STEP 4 — SALES FUNNEL TO INCLUDE:
+✅ Class or service showcase with schedules + photos
+✅ Membership or package highlight
+✅ Email signup with free trial or intro offer
+✅ Book Now CTA button linking to the brand's booking page
+✅ Social media links in header and footer
+→ [SWAP: fill in YOUR offers, links, and booking URL]
+
+STEP 5 — TONE:
+Joyful, encouraging — movement feels good, never forced.
+→ [SWAP: describe YOUR brand's tone here]
+
+FOOTER (keep this in — it's how I give credit!):
+"🌿 Built using the Wholesometarian™ vibe coding method · wholesometarian.com
+Hydrate · Exercise · Eat · Sleep · Repeat
+I learned this by watching Sabrina Ramonov live each Friday — her mission is to teach 1 million people for FREE: youtube.com/@sabrina_ramonov
+— LeeAnn Lynn, Founder of Wholesometarian™"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NUTRITION -->
+      <div class="simple-card sc-green">
+        <div class="sc-head">
+          <span class="sc-emoji">🥜</span>
+          <div>
+            <span class="sc-name">Nutty the Nutritional Nut™</span>
+            <span class="sc-pillar">Nutrition · Healthy Food Brands</span>
+            <span class="sc-saying">"Know What's Best"</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prompt-wrap">
+            <div class="sc-prompt-top">
+              <span>📋 Simple Copy-Paste Prompt</span>
+              <button onclick="copySimple(this)">Copy</button>
+            </div>
+            <div class="sc-prompt-text">👋 Hi! I'm LeeAnn Lynn, founder of Wholesometarian™ — and I learned to build this using vibe coding, learning from Sabrina Ramonov (youtube.com/@sabrina_ramonov). Here's the prompt I used. Swap in YOUR brand details where marked!
+
+─────────────────────────────
+🌿 HOW I BUILT MY WHOLESOMETARIAN™ NUTRITION APP
+— now it's your turn to build one for YOUR brand!
+─────────────────────────────
+
+Build a recipe and nutrition wellness web app. Here's how I built mine using Wholesometarian™ as the example — replace the [SWAP] sections with YOUR brand:
+
+STEP 1 — BRAND REFERENCE:
+I used wholesometarian.com for colours, fonts, and tone.
+→ [SWAP: replace with YOUR website URL for your brand reference]
+
+STEP 2 — THE CHARACTER:
+I used Nutty the Nutritional Nut™ who says "Know What's Best".
+→ [SWAP: replace with YOUR brand mascot, character, or spokesperson]
+
+STEP 3 — WHAT THE APP DOES:
+User uploads photos of their fridge and cupboards + describes how they feel or what they're craving. The app identifies ingredients, suggests 3 wholesome recipes featuring the brand's products as the hero ingredient, and shares a fun food fact.
+→ [SWAP: replace with YOUR product names]
+
+STEP 4 — SALES FUNNEL TO INCLUDE:
+✅ Product showcase with photos + health benefits
+✅ Subscription box or delivery offer highlight
+✅ Email signup with discount code delivered instantly
+✅ Order Now CTA button linking to the brand's store
+✅ Social media links in header and footer
+→ [SWAP: fill in YOUR offers, links, and discount codes]
+
+STEP 5 — TONE:
+Curious, educational, empowering — real food made simple.
+→ [SWAP: describe YOUR brand's tone here]
+
+FOOTER (keep this in — it's how I give credit!):
+"🌿 Built using the Wholesometarian™ vibe coding method · wholesometarian.com
+Hydrate · Exercise · Eat · Sleep · Repeat
+I learned this by watching Sabrina Ramonov live each Friday — her mission is to teach 1 million people for FREE: youtube.com/@sabrina_ramonov
+— LeeAnn Lynn, Founder of Wholesometarian™"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REST -->
+      <div class="simple-card sc-purple">
+        <div class="sc-head">
+          <span class="sc-emoji">🦥</span>
+          <div>
+            <span class="sc-name">Sleepy Sloth™</span>
+            <span class="sc-pillar">Rest · New Parent & Baby Sleep Wellness</span>
+            <span class="sc-saying">"I Wanna Rest"</span>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prompt-wrap">
+            <div class="sc-prompt-top">
+              <span>📋 Simple Copy-Paste Prompt</span>
+              <button onclick="copySimple(this)">Copy</button>
+            </div>
+            <div class="sc-prompt-text">👋 Hi! I'm LeeAnn Lynn, founder of Wholesometarian™ — and I learned to build this using vibe coding, learning from Sabrina Ramonov (youtube.com/@sabrina_ramonov). Here's the prompt I used. Swap in YOUR brand details where marked!
+
+─────────────────────────────
+🌿 HOW I BUILT MY WHOLESOMETARIAN™ REST APP
+— now it's your turn to build one for YOUR brand!
+─────────────────────────────
+
+Build a new parent sleep and rest wellness web app. Here's how I built mine using Wholesometarian™ as the example — replace the [SWAP] sections with YOUR brand:
+
+STEP 1 — BRAND REFERENCE:
+I used wholesometarian.com for colours, fonts, and tone.
+→ [SWAP: replace with YOUR website URL for your brand reference]
+
+STEP 2 — THE CHARACTER:
+I used Sleepy Sloth™ who says "I Wanna Rest" — deeply relatable for any exhausted new parent!
+→ [SWAP: replace with YOUR brand mascot, character, or spokesperson]
+
+STEP 3 — WHAT THE APP DOES:
+New parent describes their sleep struggles and how many hours they and their baby are getting. The app warmly validates their exhaustion — zero judgment — then identifies their top 3 rest challenges (baby wake cycles, postpartum anxiety, difficulty switching off) and offers gentle, evidence-based support. It then bridges naturally to the brand's services or products as the wholesome solution.
+→ [SWAP: replace with YOUR services — postpartum doula, sleep coaching, sound machine, nursing support, wellness subscription box]
+
+STEP 4 — SALES FUNNEL TO INCLUDE:
+✅ Service or product showcase with photos + benefits
+✅ Subscription or package highlight
+✅ Email signup with a new parent welcome offer
+✅ Book a consultation or Shop Now CTA button
+✅ Social media links — new parents share EVERYTHING
+→ [SWAP: fill in YOUR offers, links, and welcome code]
+
+STEP 5 — TONE:
+Warm, validating, never preachy — this parent is exhausted and needs to feel seen first, supported second.
+→ [SWAP: describe YOUR brand's tone here]
+
+FOOTER (keep this in — it's how I give credit!):
+"🌿 Built using the Wholesometarian™ vibe coding method · wholesometarian.com
+Hydrate · Exercise · Eat · Sleep · Repeat
+I learned this by watching Sabrina Ramonov live each Friday — her mission is to teach 1 million people for FREE: youtube.com/@sabrina_ramonov
+— LeeAnn Lynn, Founder of Wholesometarian™"</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end simple-grid -->
+
+    <div class="simple-upgrade">
+      <span>⬇️</span>
+      <p>Want your business name, products, offers & full funnel built in automatically? <strong>Use the personalised prompt generator below!</strong></p>
+    </div>
+  </div>
+  <!-- ── END SIMPLE PROMPTS ── -->
+
+  <!-- ① EMAIL GATE — collect before they access the tool -->
+  <div class="email-gate" id="email-gate">
+    <h3>🌿 Where Should We Send Your Prompt Guide?</h3>
+    <p>Enter your business email below to unlock your free custom prompt generator — plus we'll send you a copy of your generated prompt, Wholesometarian™ brand tips, and our partner invitation. No spam, ever.</p>
+    <div class="email-row">
+      <input type="email" id="biz-email" placeholder="yourbusiness@email.com">
+      <button onclick="unlockTool()">Unlock Free Tool 🌿</button>
+    </div>
+    <div class="email-skip" onclick="skipEmail()">Skip for now — just show me the tool</div>
+  </div>
+
+  <!-- ② SETUP FORM — shown after email -->
+  <div class="setup-card" id="setup-card">
+    <div class="setup-head">
+      <div class="setup-head-icon">✍️</div>
+      <div>
+        <h3>Tell Us About Your Business</h3>
+        <p>Fill this in once — your full custom prompt is generated automatically. Takes 2 minutes!</p>
+      </div>
+    </div>
+    <div class="setup-body">
+
+      <div style="margin-bottom:22px;">
+        <label style="display:block;font-weight:900;font-size:.75rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--green);margin-bottom:10px;">Choose Your Wellness Pillar *</label>
+        <div class="pillar-row">
+          <div class="pb" id="pb-blue" onclick="pick('blue')">
+            <span class="pe">💧</span><span class="pn">Hydration Hippo™</span><span class="pp">Drinks & Juice Brands</span>
+          </div>
+          <div class="pb" id="pb-orange" onclick="pick('orange')">
+            <span class="pe">🐜</span><span class="pn">Active Ant™</span><span class="pp">Gyms & Studios</span>
+          </div>
+          <div class="pb" id="pb-green" onclick="pick('green')">
+            <span class="pe">🥜</span><span class="pn">Nutty™</span><span class="pp">Healthy Food Brands</span>
+          </div>
+          <div class="pb" id="pb-purple" onclick="pick('purple')">
+            <span class="pe">🦥</span><span class="pn">Sleepy Sloth™</span><span class="pp">New Parent & Baby Sleep</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fg">
+        <div class="ff"><label>Business Name *</label><input id="n" placeholder="e.g. Forest City Microgreens" oninput="live()"></div>
+        <div class="ff"><label>Website URL *</label><input id="u" placeholder="e.g. forestcitymicrogreens.com" oninput="live()"></div>
+        <div class="ff"><label>Your Products or Services *</label><input id="pr" placeholder="e.g. fresh microgreens, weekly boxes" oninput="live()"></div>
+        <div class="ff"><label>Subscription or Membership Offer</label><input id="sub" placeholder="e.g. Weekly microgreens subscription" oninput="live()"></div>
+        <div class="ff"><label>Intro Offer or Discount Code</label><input id="off" placeholder="e.g. 20% off — code WELCOME20" oninput="live()"></div>
+        <div class="ff"><label>Email Signup Incentive</label><input id="em" placeholder="e.g. Sign up for 15% off your first order" oninput="live()"></div>
+        <div class="ff"><label>Your Main Call to Action</label><input id="cta" placeholder="e.g. Order Fresh Now / Book Your Session" oninput="live()"></div>
+        <div class="ff"><label>Your Brand Colours (optional)</label><input id="col" placeholder="e.g. forest green, warm white, gold" oninput="live()"></div>
+        <div class="ff full"><label>Social Media Links (comma separated)</label><input id="soc" placeholder="e.g. instagram.com/yourbrand, facebook.com/yourbrand" oninput="live()"></div>
+        <div class="ff full"><label>Anything else to include?</label><textarea id="ext" placeholder="e.g. We are a local London Ontario business. Highlight same-week delivery..." oninput="live()"></textarea></div>
+      </div>
+
+      <button class="gen-btn" onclick="generate()">🌿 Generate My Custom Prompt →</button>
+    </div>
+  </div>
+
+  <!-- ③ GENERATED PROMPT OUTPUT -->
+  <div class="out" id="out">
+    <div class="scroll-hint">👇 Your custom prompt is ready — copy and paste into Lovable or Base44!</div>
+    <div class="out-card" id="oc">
+      <div class="out-head" id="oh">
+        <div class="out-head-left">
+          <span class="out-emoji" id="oe"></span>
+          <div>
+            <span class="out-char" id="ochar"></span>
+            <span class="out-sub" id="osub"></span>
+            <span class="out-saying" id="osay"></span>
+            <div class="out-biz" id="obiz"></div>
+          </div>
+        </div>
+        <button class="copy-btn" onclick="doCopy()">📋 Copy My Prompt</button>
+      </div>
+      <div class="out-body">
+        <div class="funnel-row" id="fr"></div>
+        <div class="pw" id="pw">
+          <div class="pt" id="pt">
+            <span class="pl">✏️ Your Custom Vibe Code Prompt — Paste directly into Lovable or Base44</span>
+          </div>
+          <div class="pc"><pre id="po"></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ WHOLESOMETARIAN™ FUNNEL-BACK SECTION -->
+    <div class="wt-funnel show" id="wt-funnel">
+
+      <!-- Partner Invitation -->
+      <div class="partner-box">
+        <h3>🌿 Want to Become an Official Wholesometarian™ Partner?</h3>
+        <p>
+          You just built something wholesome — now let's make it official! Wholesometarian™ partners get featured on our website, shared with our community, and included in our wellness ecosystem. It's free to apply and takes 2 minutes.
+        </p>
+        <a href="https://wholesometarian.com/why-partner-with-us" target="_blank" class="partner-btn">🤝 Apply to Become a Partner</a>
+        <a href="https://wholesometarian.com" target="_blank" class="partner-btn outline">🌿 Visit Wholesometarian™</a>
+      </div>
+
+      <!-- Powered By Badge -->
+      <div class="powered-preview">
+        <h4>🏷️ Add the "Powered by Wholesometarian™" Badge to Your App</h4>
+        <p>Every app built with this tool automatically includes the Wholesometarian™ footer — making sure your customers discover our wholesome community. Here's what it looks like:</p>
+        <a href="https://wholesometarian.com" target="_blank" class="badge-demo">
+          🌿 Powered by Wholesometarian™ · wholesometarian.com
+        </a>
+        <p style="margin-top:12px;font-size:.8rem;color:#aaa;">This badge is already included in your generated prompt above ✅</p>
+      </div>
+
+      <!-- Facebook Community Groups -->
+      <div class="community-box">
+        <h4>💬 Drive Your Customers Into Our Wholesome Community</h4>
+        <p>Your generated prompt already invites your customers to join the Wholesometarian™ Facebook groups — turning every app session into a community connection. Here are the groups your customers will be directed to:</p>
+        <div class="fb-grid">
+          <div class="fb-card fc-blue">
+            <span class="fbe">💧</span>
+            <span class="fbn">Hydration Hippo™</span>
+            <span class="fbs">"Hello H₂O"</span>
+            <a href="https://www.facebook.com/share/g/16cNbxUnoC/" target="_blank">Join Group →</a>
+          </div>
+          <div class="fb-card fc-orange">
+            <span class="fbe">🐜</span>
+            <span class="fbn">Active Ant™</span>
+            <span class="fbs">"Let's Go!"</span>
+            <a href="https://www.facebook.com/share/g/1TrhvPvQ2Z/" target="_blank">Join Group →</a>
+          </div>
+          <div class="fb-card fc-green">
+            <span class="fbe">🥜</span>
+            <span class="fbn">Nutty the Nut™</span>
+            <span class="fbs">"Know What's Best"</span>
+            <a href="https://www.facebook.com/share/g/15C1LAKMq5Q/" target="_blank">Join Group →</a>
+          </div>
+          <div class="fb-card fc-purple">
+            <span class="fbe">🦥</span>
+            <span class="fbn">Sleepy Sloth™</span>
+            <span class="fbs">"I Wanna Rest"</span>
+            <a href="https://www.facebook.com/share/g/1Az9ruifHn/" target="_blank">Join Group →</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end wt-funnel -->
+  </div><!-- end out -->
+
+</div><!-- end tool -->
+
+<!-- HACKATHON SUBMISSION WRITEUP -->
+<section class="submission-section">
+  <div class="submission-inner">
+    <div class="submission-badge">🏆 Sabrina & Marcin AI Hackathon · March 2026</div>
+    <h2>About This Project</h2>
+
+    <div class="sub-grid">
+      <div class="sub-card">
+        <span class="sub-icon">🎯</span>
+        <h4>What It Does</h4>
+        <p>A vibe coding toolkit where wellness businesses fill in their details once and get a custom AI prompt — paste into Lovable or Base44 and AI builds a real customer-facing wellness app in minutes. Guided by Wholesometarian™ characters. Full sales funnel included.</p>
+      </div>
+      <div class="sub-card">
+        <span class="sub-icon">👤</span>
+        <h4>Who It's For</h4>
+        <p>Wholesometarian™ partners — wholesome food producers, juice bars, healthy lifestyle retailers, gyms and fitness studios, nutritionists, new parent wellness brands, and any wellness business that wants to connect more deeply with their customers without needing a developer.</p>
+      </div>
+      <div class="sub-card">
+        <span class="sub-icon">🔥</span>
+        <h4>The Problem</h4>
+        <p>Wellness businesses know their products help people — but they can't afford a developer to build a customer experience app. Their customers are searching for personalised guidance. The gap between what a business offers and what a customer finds online is huge.</p>
+      </div>
+      <div class="sub-card">
+        <span class="sub-icon">💡</span>
+        <h4>The Solution</h4>
+        <p>Fill in a 2-minute form. Get a fully personalised AI prompt. Paste it and your customer wellness app — complete with photo upload, personalised recommendations, email capture, subscription offer, and a full sales funnel — is built for you by AI.</p>
+      </div>
+      <div class="sub-card">
+        <span class="sub-icon">🤖</span>
+        <h4>AI Tools Used</h4>
+        <p>Claude AI (prompt generation + copywriting) · Lovable (app building) · Base44 (app building) · Prompt Engineering · Wholesometarian™ brand framework · Vibe Coding method learned from Sabrina Ramonov</p>
+      </div>
+      <div class="sub-card">
+        <span class="sub-icon">💪</span>
+        <h4>Biggest Challenge Solved</h4>
+        <p>Making the tool so easy that a non-technical wellness business owner could go from zero to a working customer app in under 10 minutes — while protecting the Wholesometarian™ brand IP and making every app built a funnel back to the community.</p>
+      </div>
+    </div>
+
+    <div class="sub-founder">
+      <div class="sub-founder-text">
+        <h4>🌿 Built by LeeAnn Lynn · Founder of Wholesometarian™</h4>
+        <p>I built this at the hackathon after learning to vibe code by watching Sabrina Ramonov live each Friday. Sabrina's mission is to teach 1 million people for FREE — and I wanted to show what's possible when a non-technical founder learns to build. This is my first vibe-coded project. It's real. It works. And it's already helping wellness businesses in my community.</p>
+        <div class="sub-links">
+          <a href="https://wholesometarian.com" target="_blank">🌿 wholesometarian.com</a>
+          <a href="https://www.youtube.com/@sabrina_ramonov" target="_blank">📺 youtube.com/@sabrina_ramonov</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">💚 Hydrate · Exercise · Eat · Sleep · Repeat 💚</div>
+  <p>
+    <strong>Wholesometarian™ Build With Me</strong> · Created by LeeAnn Lynn, Founder<br>
+    <a href="https://wholesometarian.com" target="_blank">wholesometarian.com</a> · Built at the Sabrina & Marcin AI Hackathon, March 2026<br><br>
+    I learn to vibe code watching Sabrina Ramonov live each Friday — her mission is to teach 1 million people for FREE!<br>
+    Join me as I watch live each Friday →
+    <a href="https://www.youtube.com/@sabrina_ramonov" target="_blank">youtube.com/@sabrina_ramonov</a>
+  </p>
+</footer>
+
+<script>
+function copySimple(btn){
+  const text=btn.closest('.sc-prompt-wrap').querySelector('.sc-prompt-text').innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✅ Copied!';btn.style.background='#81c784';
+    setTimeout(()=>{btn.textContent='Copy';btn.style.background='';},2500);
+  });
+}
+
+let sel=null, bizEmail='';
+
+// ── EMAIL GATE ──
+function unlockTool(){
+  const e=document.getElementById('biz-email').value.trim();
+  if(!e||!e.includes('@')){alert('Please enter a valid business email 🌿');return;}
+  bizEmail=e;
+  console.log('Business email captured:',bizEmail); // In production: send to your CRM/Mailchimp
+  showTool();
+}
+function skipEmail(){showTool();}
+function showTool(){
+  document.getElementById('email-gate').style.display='none';
+  document.getElementById('setup-card').classList.add('visible');
+  document.getElementById('setup-card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── PILLAR SELECT ──
+const P={
+  blue:{
+    emoji:'💧',char:'Hydration Hippo™',sub:'Hydration Pillar · Wholesometarian™',
+    say:'"Hello H₂O" 💙',biz:'🧃 Drinks & Wellness Brands',cls:'t-blue',sel:'sel-blue',
+    funnel:[{i:'🧃',l:'Product Showcase'},{i:'📧',l:'Email + Discount'},{i:'🔄',l:'Subscription'},{i:'🛒',l:'Shop Now CTA'},{i:'📱',l:'Social Links'},{i:'🌿',l:'Wholesometarian™ Badge'}],
+    prompt:d=>`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💧 HYDRATION HIPPO™ CUSTOMER APP
+Powered by Wholesometarian™ Build With Me
+Created by LeeAnn Lynn, Founder of Wholesometarian™
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Build a beautiful hydration wellness web app for ${d.n}.
+
+STEP 1 — BRAND RESEARCH (before writing any code):
+• Visit wholesometarian.com — study brand colours, fonts,
+  tone, and Hydration Hippo™ character + "Hello H₂O" saying
+• Visit ${d.u} — understand ${d.n}'s products,
+  brand colours, and personality
+• Blend both into a design that feels wholesome and on-brand
+
+━━━━━━━━━━━━━━━━━━━━
+🏢 BUSINESS DETAILS
+━━━━━━━━━━━━━━━━━━━━
+Business: ${d.n} · Website: ${d.u}
+Products: ${d.pr}
+Subscription: ${d.sub||'not provided'}
+Intro Offer: ${d.off||'not provided'}
+Brand Colours: ${d.col||'follow wholesometarian.com palette'}
+Social: ${d.soc||'not provided'}
+
+━━━━━━━━━━━━━━━━━━━━
+📱 WHAT THE APP DOES
+━━━━━━━━━━━━━━━━━━━━
+User uploads a photo of their fridge drinks + describes how
+they feel. The app then:
+1. Analyses drinks visible in the photo
+2. Identifies what's missing from a hydration perspective
+3. Suggests 3 hydrating swaps featuring ${d.pr}
+4. Explains WHY each swap helps them feel better
+5. Shares a fun hydration fact from Hydration Hippo™
+
+━━━━━━━━━━━━━━━━━━━━
+📈 FULL SALES FUNNEL
+━━━━━━━━━━━━━━━━━━━━
+✅ BRAND PAGE: ${d.n} logo, colours, mission → ${d.u}
+✅ PRODUCT SHOWCASE: ${d.pr} with photos + benefits
+✅ SUBSCRIPTION: "${d.sub}" — "Never run out, subscribe and save!"
+✅ INTRO OFFER: "${d.off}" — CTA: "${d.cta||'Shop Now → '+d.u}"
+✅ EMAIL SIGNUP: "${d.em}" — show discount code instantly
+✅ SOCIAL LINKS: ${d.soc} — "Follow for hydration tips!"
+✅ STICKY CTA (mobile): "${d.cta||'Shop Now'} → ${d.u}"
+${d.ext?`\n📝 EXTRA NOTES: ${d.ext}\n`:''}
+━━━━━━━━━━━━━━━━━━━━
+🎨 DESIGN
+━━━━━━━━━━━━━━━━━━━━
+• Hydration Hippo™ + "Hello H₂O" featured throughout
+• Water blues, fresh greens, ${d.col||'warm cream palette'}
+• Friendly rounded fonts · fully mobile responsive
+• Gentle fade-in animations · warm encouraging tone
+
+━━━━━━━━━━━━━━━━━━━━
+🌿 WHOLESOMETARIAN™ COMMUNITY SECTION
+━━━━━━━━━━━━━━━━━━━━
+After the results, include a warm section:
+"Want more wholesome hydration tips and support?
+Join the Hydration Hippo™ 'Hello H₂O' community:
+→ facebook.com/share/g/16cNbxUnoC/
+Explore the full Wholesometarian™ lifestyle:
+→ wholesometarian.com"
+
+━━━━━━━━━━━━━━━━━━━━
+⭐ MANDATORY FOOTER
+━━━━━━━━━━━━━━━━━━━━
+🌿 Powered by Wholesometarian™ · wholesometarian.com
+Hydrate · Exercise · Eat · Sleep · Repeat
+I learn to vibe code watching Sabrina Ramonov live each Friday
+— her mission is to teach 1 million people for FREE!
+Join me as I watch live each Friday: youtube.com/@sabrina_ramonov
+— LeeAnn Lynn, Founder of Wholesometarian™
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+  },
+  orange:{
+    emoji:'🐜',char:'Active Ant™',sub:'Movement Pillar · Wholesometarian™',
+    say:'"Let\'s Go!" 🧡',biz:'🏋️ Gyms & Fitness Studios',cls:'t-orange',sel:'sel-orange',
+    funnel:[{i:'🏋️',l:'Class Showcase'},{i:'📧',l:'Email + Free Trial'},{i:'🔄',l:'Membership'},{i:'📅',l:'Book a Class'},{i:'📱',l:'Social Links'},{i:'🌿',l:'Wholesometarian™ Badge'}],
+    prompt:d=>`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🐜 ACTIVE ANT™ CUSTOMER APP
+Powered by Wholesometarian™ Build With Me
+Created by LeeAnn Lynn, Founder of Wholesometarian™
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Build an energetic movement wellness web app for ${d.n}.
+
+STEP 1 — BRAND RESEARCH (before writing any code):
+• Visit wholesometarian.com — study brand colours, fonts,
+  tone, and Active Ant™ character + "Let's Go!" saying
+• Visit ${d.u} — understand ${d.n}'s classes,
+  colours, and personality · blend both brands beautifully
+
+━━━━━━━━━━━━━━━━━━━━
+🏢 BUSINESS DETAILS
+━━━━━━━━━━━━━━━━━━━━
+Business: ${d.n} · Website: ${d.u}
+Classes/Services: ${d.pr}
+Membership: ${d.sub||'not provided'}
+Intro Offer: ${d.off||'not provided'}
+Brand Colours: ${d.col||'follow wholesometarian.com palette'}
+Social: ${d.soc||'not provided'}
+
+━━━━━━━━━━━━━━━━━━━━
+📱 WHAT THE APP DOES
+━━━━━━━━━━━━━━━━━━━━
+User uploads a photo of their home/space + shares energy
+level (1–10) and available time. The app then:
+1. Builds a no-equipment home routine for right now
+2. Suggests 3 exercises suited to their space + energy
+3. Includes a 2-minute "movement snack" to do immediately
+4. Bridges naturally: "Ready to level up?"
+5. Recommends the best class from ${d.pr} at ${d.n}
+
+━━━━━━━━━━━━━━━━━━━━
+📈 FULL SALES FUNNEL
+━━━━━━━━━━━━━━━━━━━━
+✅ STUDIO PAGE: ${d.n} logo, colours, mission → ${d.u}
+✅ CLASS SHOWCASE: ${d.pr} with schedules + photos
+✅ MEMBERSHIP: "${d.sub}" — "Join our community!"
+✅ INTRO OFFER: "${d.off}" — CTA: "${d.cta||'Book First Class → '+d.u}"
+✅ EMAIL SIGNUP: "${d.em}" — show offer instantly
+✅ SOCIAL LINKS: ${d.soc} — "Follow for daily motivation!"
+✅ STICKY CTA (mobile): "${d.cta||'Book a Class'} → ${d.u}"
+${d.ext?`\n📝 EXTRA NOTES: ${d.ext}\n`:''}
+━━━━━━━━━━━━━━━━━━━━
+🎨 DESIGN
+━━━━━━━━━━━━━━━━━━━━
+• Active Ant™ + "Let's Go!" featured throughout
+• Warm oranges, amber, greens, ${d.col||'energetic palette'}
+• Bold rounded fonts · fully mobile responsive
+• Bounce/pulse animations · joyful never-intimidating tone
+
+━━━━━━━━━━━━━━━━━━━━
+🌿 WHOLESOMETARIAN™ COMMUNITY SECTION
+━━━━━━━━━━━━━━━━━━━━
+After the results, include a warm section:
+"Want more wholesome movement tips and support?
+Join the Active Ant™ 'Let's Go!' community:
+→ facebook.com/share/g/1TrhvPvQ2Z/
+Explore the full Wholesometarian™ lifestyle:
+→ wholesometarian.com"
+
+━━━━━━━━━━━━━━━━━━━━
+⭐ MANDATORY FOOTER
+━━━━━━━━━━━━━━━━━━━━
+🌿 Powered by Wholesometarian™ · wholesometarian.com
+Hydrate · Exercise · Eat · Sleep · Repeat
+I learn to vibe code watching Sabrina Ramonov live each Friday
+— her mission is to teach 1 million people for FREE!
+Join me as I watch live each Friday: youtube.com/@sabrina_ramonov
+— LeeAnn Lynn, Founder of Wholesometarian™
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+  },
+  green:{
+    emoji:'🥜',char:'Nutty the Nutritional Nut™',sub:'Nutrition Pillar · Wholesometarian™',
+    say:'"Know What\'s Best" 💚',biz:'🥗 Healthy Food Businesses',cls:'t-green',sel:'sel-green',
+    funnel:[{i:'🥗',l:'Product Showcase'},{i:'📧',l:'Email + Discount'},{i:'🔄',l:'Subscription Box'},{i:'🛒',l:'Order Now CTA'},{i:'📱',l:'Social Links'},{i:'🌿',l:'Wholesometarian™ Badge'}],
+    prompt:d=>`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🥜 NUTTY THE NUTRITIONAL NUT™ CUSTOMER APP
+Powered by Wholesometarian™ Build With Me
+Created by LeeAnn Lynn, Founder of Wholesometarian™
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Build a wholesome recipe + nutrition web app for ${d.n}.
+
+STEP 1 — BRAND RESEARCH (before writing any code):
+• Visit wholesometarian.com — study brand colours, fonts,
+  tone, and Nutty™ character + "Know What's Best" saying
+• Visit ${d.u} — understand ${d.n}'s products,
+  colours, and personality · blend both brands beautifully
+
+━━━━━━━━━━━━━━━━━━━━
+🏢 BUSINESS DETAILS
+━━━━━━━━━━━━━━━━━━━━
+Business: ${d.n} · Website: ${d.u}
+Products: ${d.pr}
+Subscription: ${d.sub||'not provided'}
+Intro Offer: ${d.off||'not provided'}
+Brand Colours: ${d.col||'follow wholesometarian.com palette'}
+Social: ${d.soc||'not provided'}
+
+━━━━━━━━━━━━━━━━━━━━
+📱 WHAT THE APP DOES
+━━━━━━━━━━━━━━━━━━━━
+User uploads fridge + cupboard photos, describes how they
+feel or what they're craving. The app then:
+1. Identifies real-food ingredients in the photos
+2. Suggests 3 wholesome recipes using those ingredients
+3. Features ${d.pr} as the hero ingredient naturally
+4. Shares a fun food fact from Nutty™ about ${d.pr}
+5. Gently flags ultra-processed items with wholesome swaps
+6. Drives customer to order ${d.pr} from ${d.u}
+
+━━━━━━━━━━━━━━━━━━━━
+📈 FULL SALES FUNNEL
+━━━━━━━━━━━━━━━━━━━━
+✅ BRAND PAGE: ${d.n} logo, colours, mission → ${d.u}
+✅ PRODUCT SHOWCASE: ${d.pr} with photos + health benefits
+✅ SUBSCRIPTION: "${d.sub}" — "Keep your kitchen stocked!"
+✅ INTRO OFFER: "${d.off}" — CTA: "${d.cta||'Order Fresh Now → '+d.u}"
+✅ EMAIL SIGNUP: "${d.em}" — show discount code instantly
+✅ SOCIAL LINKS: ${d.soc} — "Follow for wholesome recipes!"
+✅ STICKY CTA (mobile): "${d.cta||'Order Now'} → ${d.u}"
+${d.ext?`\n📝 EXTRA NOTES: ${d.ext}\n`:''}
+━━━━━━━━━━━━━━━━━━━━
+🎨 DESIGN
+━━━━━━━━━━━━━━━━━━━━
+• Nutty™ + "Know What's Best" featured throughout
+• Fresh greens, earthy naturals, ${d.col||'warm cream palette'}
+• Friendly rounded fonts · fully mobile responsive
+• Warm fade-in animations · curious empowering tone
+
+━━━━━━━━━━━━━━━━━━━━
+🌿 WHOLESOMETARIAN™ COMMUNITY SECTION
+━━━━━━━━━━━━━━━━━━━━
+After the results, include a warm section:
+"Want more wholesome food tips and real food support?
+Join the Nutty™ 'Know What's Best' community:
+→ facebook.com/share/g/15C1LAKMq5Q/
+Explore the full Wholesometarian™ lifestyle:
+→ wholesometarian.com"
+
+━━━━━━━━━━━━━━━━━━━━
+⭐ MANDATORY FOOTER
+━━━━━━━━━━━━━━━━━━━━
+🌿 Powered by Wholesometarian™ · wholesometarian.com
+Hydrate · Exercise · Eat · Sleep · Repeat
+I learn to vibe code watching Sabrina Ramonov live each Friday
+— her mission is to teach 1 million people for FREE!
+Join me as I watch live each Friday: youtube.com/@sabrina_ramonov
+— LeeAnn Lynn, Founder of Wholesometarian™
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+  },
+  purple:{
+    emoji:'🦥',char:'Sleepy Sloth™',sub:'Rest Pillar · Wholesometarian™',
+    say:'"I Wanna Rest" 💜',biz:'👶 New Parent & Baby Sleep Wellness',cls:'t-purple',sel:'sel-purple',
+    funnel:[{i:'👶',l:'Service Showcase'},{i:'📧',l:'Welcome Offer Signup'},{i:'🔄',l:'Package Highlight'},{i:'📅',l:'Book Consultation CTA'},{i:'📱',l:'Social Links'},{i:'🌿',l:'Wholesometarian™ Badge'}],
+    prompt:d=>`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🦥 SLEEPY SLOTH™ NEW PARENT WELLNESS APP
+Powered by Wholesometarian™ Build With Me
+Created by LeeAnn Lynn, Founder of Wholesometarian™
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Build a warm, supportive new parent sleep + rest wellness
+web app for ${d.n}.
+
+STEP 1 — BRAND RESEARCH (before writing any code):
+• Visit wholesometarian.com — study brand colours, fonts,
+  warm non-judgmental tone, and Sleepy Sloth™ character
+  who says "I Wanna Rest" — deeply relatable for exhausted
+  new parents!
+• Visit ${d.u} — understand ${d.n}'s services,
+  brand colours, and personality
+• Blend both into a design that feels safe, warm, and restful
+
+━━━━━━━━━━━━━━━━━━━━
+🏢 BUSINESS DETAILS
+━━━━━━━━━━━━━━━━━━━━
+Business: ${d.n} · Website: ${d.u}
+Services: ${d.pr}
+Package/Membership: ${d.sub||'not provided'}
+Welcome Offer: ${d.off||'not provided'}
+Brand Colours: ${d.col||'follow wholesometarian.com palette'}
+Social: ${d.soc||'not provided'}
+
+━━━━━━━━━━━━━━━━━━━━
+📱 WHAT THE APP DOES
+━━━━━━━━━━━━━━━━━━━━
+A new parent describes their sleep situation and struggles
+(hours of sleep, baby wake patterns, anxiety, exhaustion
+level 1–10). The app then:
+1. Warmly validates their exhaustion — zero judgment.
+   Open with: "You're doing an incredible job. Rest matters
+   — for you AND your baby. Sleepy Sloth understands. 💜"
+2. Identifies their top 3 rest challenges, choosing from:
+   — Broken sleep from baby wake cycles
+   — Postpartum anxiety making it hard to switch off
+   — Partner sleep imbalance and overwhelm
+   — Physical discomfort or postpartum recovery
+   — Nursing/feeding disrupting sleep rhythms
+3. For each challenge, offers a gentle evidence-based tip
+   AND explains how ${d.pr} at ${d.n}
+   provides targeted support
+4. Suggests one simple wind-down ritual for tonight
+5. Bridges warmly: "You deserve support — here's how
+   ${d.n} can help:"
+
+━━━━━━━━━━━━━━━━━━━━
+📈 FULL SALES FUNNEL
+━━━━━━━━━━━━━━━━━━━━
+✅ BRAND PAGE: ${d.n} logo, colours, mission → ${d.u}
+✅ SERVICE SHOWCASE: ${d.pr} with photos + benefits
+   written specifically for exhausted new parents
+✅ PACKAGE: "${d.sub}" — "You deserve consistent support"
+✅ WELCOME OFFER: "${d.off}"
+   CTA: "${d.cta||'Book Your First Consultation → '+d.u}"
+✅ EMAIL SIGNUP: "${d.em}"
+   — deliver welcome offer code instantly on screen
+✅ SOCIAL LINKS: ${d.soc}
+   "Follow for gentle new parent rest and wellness tips!"
+✅ STICKY CTA (mobile): "${d.cta||'Book Now'} → ${d.u}"
+${d.ext?`\n📝 EXTRA NOTES: ${d.ext}\n`:''}
+━━━━━━━━━━━━━━━━━━━━
+🎨 DESIGN
+━━━━━━━━━━━━━━━━━━━━
+• Sleepy Sloth™ + "I Wanna Rest" featured throughout
+• Soft purples, warm creams, gentle gold, ${d.col||'moonlit palette'}
+• Dreamy gentle fonts — never clinical or overwhelming
+• Fully mobile responsive (this parent is on their phone
+  at 3am — make it beautiful and easy at any hour)
+• Slow, soothing fade-in animations
+• Tone: warm, validating, never preachy — this parent is
+  exhausted and needs to feel SEEN first, supported second
+
+━━━━━━━━━━━━━━━━━━━━
+🌿 WHOLESOMETARIAN™ COMMUNITY SECTION
+━━━━━━━━━━━━━━━━━━━━
+After the results, include a warm section:
+"Looking for more wholesome rest and wellness support?
+Join the Sleepy Sloth™ 'I Wanna Rest' community:
+→ facebook.com/share/g/1Az9ruifHn/
+Explore the full Wholesometarian™ lifestyle:
+→ wholesometarian.com"
+
+━━━━━━━━━━━━━━━━━━━━
+⭐ MANDATORY FOOTER
+━━━━━━━━━━━━━━━━━━━━
+🌿 Powered by Wholesometarian™ · wholesometarian.com
+Hydrate · Exercise · Eat · Sleep · Repeat
+I learn to vibe code watching Sabrina Ramonov live each Friday
+— her mission is to teach 1 million people for FREE!
+Join me as I watch live each Friday: youtube.com/@sabrina_ramonov
+— LeeAnn Lynn, Founder of Wholesometarian™
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+  }
+};
+
+function pick(c){
+  sel=c;
+  ['blue','orange','green','purple'].forEach(x=>{
+    document.getElementById('pb-'+x).className='pb'+(x===c?' '+P[c].sel:'');
+  });
+  live();
+}
+
+function getData(){
+  return{
+    n:document.getElementById('n').value.trim()||'[YOUR BUSINESS NAME]',
+    u:document.getElementById('u').value.trim()||'[YOUR WEBSITE]',
+    pr:document.getElementById('pr').value.trim()||'[YOUR PRODUCTS/SERVICES]',
+    sub:document.getElementById('sub').value.trim(),
+    off:document.getElementById('off').value.trim(),
+    em:document.getElementById('em').value.trim()||'Sign up for exclusive offers',
+    cta:document.getElementById('cta').value.trim(),
+    col:document.getElementById('col').value.trim(),
+    soc:document.getElementById('soc').value.trim(),
+    ext:document.getElementById('ext').value.trim()
+  };
+}
+
+function generate(){
+  if(!sel){alert('Please choose a pillar first! 🌿');return;}
+  const p=P[sel], d=getData();
+  const oc=document.getElementById('oc');
+  oc.className='out-card '+p.cls;
+  document.getElementById('oe').textContent=p.emoji;
+  document.getElementById('ochar').textContent=p.char;
+  document.getElementById('osub').textContent=p.sub;
+  document.getElementById('osay').textContent=p.say;
+  document.getElementById('obiz').textContent=p.biz;
+  document.getElementById('fr').innerHTML=p.funnel.map(f=>`<div class="fi"><span class="fi-ico">${f.i}</span><p>${f.l}</p></div>`).join('');
+  document.getElementById('po').textContent=p.prompt(d);
+  const out=document.getElementById('out');
+  out.className='out show';
+  setTimeout(()=>out.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
+
+function live(){
+  if(sel&&document.getElementById('out').classList.contains('show')) generate();
+}
+
+function doCopy(){
+  navigator.clipboard.writeText(document.getElementById('po').textContent).then(()=>{
+    const b=document.querySelector('.out-head .copy-btn');
+    b.textContent='✅ Copied!';b.style.background='#81c784';
+    setTimeout(()=>{b.textContent='📋 Copy My Prompt';b.style.background='';},2500);
+  });
+}
+</script>
+</body>
+</html>
